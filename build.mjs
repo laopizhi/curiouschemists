@@ -28,7 +28,7 @@ const ACTIVITY = [
 const EXPERIMENTS = [
   { id: 'elephant-toothpaste', name: 'Elephant Toothpaste', idea: 'Exothermic reactions', text: 'Hydrogen peroxide (H<sub>2</sub>O<sub>2</sub>) rapidly decomposes and gives off heat, creating a massive foam eruption that looks like toothpaste for an elephant.' },
   { id: 'lava-lamp', name: 'Lava Lamp', idea: 'Density and immiscibility', text: 'Students make their own lava lamp from simple household ingredients, then watch the colorful “lava” blobs rise and fall.' },
-  { id: 'volcano', name: 'Volcano Eruption', idea: 'Acid-base reactions', text: 'The classic, made with baking soda and vinegar. The “lava” fizzes and flows as the acid and base react.' },
+  { id: 'volcano', wide: true, name: 'Volcano Eruption', idea: 'Acid-base reactions', text: 'The classic, made with baking soda and vinegar. The “lava” fizzes and flows as the acid and base react.' },
   { id: 'catapult', name: 'Catapult Competition', idea: 'Force and energy', text: 'Students build a simple catapult from craft sticks and rubber bands, then launch small objects to see whose design goes furthest.' },
 ];
 // The rest of the curriculum. To add a picture: put a square-ish image in src/assets/experiments
@@ -192,7 +192,7 @@ ${next(L('experiments'), 'See the experiments', 'Next')}` },
 { slug: 'experiments', color: 'yellow', title: 'Experiments | CuriousChemists', desc: 'Browse hands-on science activities from CuriousChemists, from elephant toothpaste and slime to stomp rockets and strawberry DNA.',
   h1: 'Experiments', lede: `Browse ${TOTAL} activities from our curriculum, starting with four filmed at real sessions.`,
   body: (r, L) => `<nav class="wrap jump" aria-label="Experiment groups"><ul>${MORE.map(g => `<li><a href="#${g.id}">${g.name}</a></li>`).join('')}</ul></nav>
-<section class="wrap exps">${EXPERIMENTS.map(e => `<article id="${e.id}"><div class="clip"><video src="${r}assets/video/${e.id}.mp4" poster="${r}assets/video/${e.id}.webp" preload="none" muted loop playsinline aria-label="${e.name} at a session"></video><button type="button" aria-label="Play ${e.name} video">Play</button></div>
+<section class="wrap exps">${EXPERIMENTS.map(e => `<article id="${e.id}"><div class="clip${e.wide ? ' wide' : ''}"><video src="${r}assets/video/${e.id}.mp4" poster="${r}assets/video/${e.id}.webp" preload="none" muted loop playsinline aria-label="${e.name} at a session"></video><button type="button" aria-label="Play ${e.name} video">Play</button></div>
   <div><h2>${e.name}</h2><p class="idea">${e.idea}</p><p>${e.text}</p></div></article>`).join('')}</section>
 ${MORE.map(g => `<section class="wrap more" id="${g.id}"><h2>${g.name}</h2><ul>${g.items.map(e => `<li id="${e.id}"><div class="shot">${e.photo ? `<img src="${r}assets/experiments/${e.photo}" alt="${e.name}" loading="lazy">` : ''}</div><h3>${e.name}</h3><p class="idea">${e.idea}</p><p>${e.text}</p></li>`).join('')}</ul></section>`).join('\n')}
 ${next(L('schools'), 'Bring these to your school', 'For teachers and parents')}` },

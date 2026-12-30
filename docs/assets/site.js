@@ -17,9 +17,13 @@ document.addEventListener('click', e => { if (!e.target.closest('.group')) only(
 const burger = document.querySelector('.burger'), menu = document.getElementById('menu');
 burger.addEventListener('click', () => { const on = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', on); burger.textContent = on ? 'Close' : 'Menu'; });
 
+// Clips play by themselves while on screen, unless the visitor paused them or asked their device for less motion.
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.querySelectorAll('.clip').forEach(c => {
   const v = c.querySelector('video'), b = c.querySelector('button'), name = b.getAttribute('aria-label').slice(5);
-  b.addEventListener('click', () => v.paused ? v.play() : v.pause());
+  let auto = !calm;
+  b.addEventListener('click', () => { auto = v.paused; v.paused ? v.play() : v.pause(); });
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else if (auto) v.play().catch(() => {}); }, { threshold: .35 }).observe(c);
   const sync = () => { b.textContent = v.paused ? 'Play' : 'Pause'; b.setAttribute('aria-label', b.textContent + ' ' + name); };
   v.addEventListener('play', sync); v.addEventListener('pause', sync);
 });
