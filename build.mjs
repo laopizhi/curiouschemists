@@ -31,11 +31,48 @@ const EXPERIMENTS = [
   { id: 'volcano', name: 'Volcano Eruption', idea: 'Acid-base reactions', text: 'The classic, made with baking soda and vinegar. The “lava” fizzes and flows as the acid and base react.' },
   { id: 'catapult', name: 'Catapult Competition', idea: 'Force and energy', text: 'Students build a simple catapult from craft sticks and rubber bands, then launch small objects to see whose design goes furthest.' },
 ];
+// The rest of the curriculum. To add a picture: put a square-ish image in src/assets/experiments
+// and add photo: 'file-name.jpg' to that line. Without one, the spot stays blank.
+const MORE = [
+  { id: 'reactions', name: 'Chemical reactions', items: [
+    { id: 'vitamin-c-clock', name: 'Vitamin C Clock', idea: 'Reaction speed', text: 'Mix two liquids and wait. Vitamin C holds the reaction back until it runs out, then the cup suddenly turns dark blue.' },
+    { id: 'titration-mystery', name: 'Titration Mystery', idea: 'Acids, bases and pH', text: 'Students add baking soda solution to vinegar drop by drop, using red cabbage juice as an indicator that changes color.' },
+    { id: 'invisible-ink', name: 'Invisible Ink', idea: 'Heat reactions', text: 'Write a secret message in lemon juice, let it dry until it disappears, then bring it back with the heat of a hair dryer.' },
+    { id: 'chemistry-that-glows', name: 'Chemistry That Glows', idea: 'Chemiluminescence', text: 'We dim the lights and demonstrate how luminol gives off a blue glow, the same reaction investigators use to find traces of blood.' },
+    { id: 'lemon-battery', name: 'Lemon Battery', idea: 'Electrochemistry', text: 'A nail, a copper penny and a lemon make a simple battery. The mission is to light a small LED.' },
+  ] },
+  { id: 'materials', name: 'Water and materials', items: [
+    { id: 'slime', name: 'Slime Making', idea: 'Polymers and cross-linking', text: 'An activator links the long chains in glue together, turning a runny liquid into stretchy slime.' },
+    { id: 'diy-needoh', name: 'DIY Needoh', idea: 'Soft materials', text: 'Students fill a balloon with flour or cornstarch to make their own squishy toy, and see how soft materials change shape under pressure.' },
+    { id: 'fake-snow', name: 'Fake Snow', idea: 'Osmosis', text: 'Add water to a superabsorbent powder and watch it swell into fluffy “snow.” Then add salt and see what happens.' },
+    { id: 'ice-cream', name: 'Ice Cream in a Bag', idea: 'Freezing point depression', text: 'Salt makes ice cold enough to freeze cream. Students shake a bag for about ten minutes until it firms into ice cream.' },
+    { id: 'bubble-contest', name: 'Bubble Blowing Contest', idea: 'Surface tension', text: 'Students blow through a soapy cloth stretched over a cup. The longest bubble chain wins.' },
+    { id: 'walking-water', name: 'Walking Water', idea: 'Capillary action', text: 'Colored water climbs through strips of paper towel and travels from one cup to the next, moving up against gravity.' },
+    { id: 'rainbow-water', name: 'Rainbow Sugar Water', idea: 'Density', text: 'Each color holds a different amount of sugar. Poured slowly, the layers stack into a rainbow in one glass.' },
+    { id: 'cloud-in-a-bottle', name: 'Cloud in a Bottle', idea: 'Condensation', text: 'Twist a plastic bottle to squeeze the air inside, let go, and a cloud appears as the air cools.' },
+  ] },
+  { id: 'forces', name: 'Forces and engineering', items: [
+    { id: 'balloon-car', name: 'Balloon Car Competition', idea: 'Thrust and energy', text: 'Teams build a car from cardboard, bottle caps and a balloon. The one that rolls furthest wins.' },
+    { id: 'stomp-rockets', name: 'Stomp Rockets', idea: 'Air pressure', text: 'Students make a paper rocket, stomp to launch it, then change one feature and test it again.' },
+    { id: 'vortex-cannon', name: 'Vortex Cannon', idea: 'Moving air', text: 'A cup and a balloon become a cannon that fires doughnut-shaped rings of air at a paper target.' },
+    { id: 'parachute', name: 'Parachute Drop', idea: 'Gravity and air resistance', text: 'Pairs build a tissue paper parachute for a minifigure and try to land it inside a container that keeps getting smaller.' },
+    { id: 'spaghetti-tower', name: 'Spaghetti Tower', idea: 'Strong shapes', text: 'Using only spaghetti and marshmallows, teams build a tower that stands by itself and learn why triangles make it stronger.' },
+    { id: 'string-telephone', name: 'String Telephone', idea: 'Sound waves', text: 'Two cups and a string carry a secret word across the room. Students compare a tight, loose and pinched string.' },
+    { id: 'bird-feeder', name: 'Bird Feeder', idea: 'Engineering design', text: 'Students plan, build and improve a bird feeder made from a plastic bottle, following the steps real engineers use.' },
+  ] },
+  { id: 'life-and-ai', name: 'Life science and AI', items: [
+    { id: 'strawberry-dna', name: 'Strawberry DNA', idea: 'DNA extraction', text: 'Smash a strawberry, filter it, add cold rubbing alcohol, and lift out white strings of real DNA.' },
+    { id: 'dna-candy', name: 'DNA Candy Model', idea: 'The double helix', text: 'Gummy bears and Twizzlers become a twisted ladder, with each color standing for one of DNA’s four bases.' },
+    { id: 'yeast-balloon', name: 'Yeast Balloon', idea: 'Fermentation', text: 'Yeast eats sugar and gives off carbon dioxide, which blows up a balloon on top of the bottle.' },
+    { id: 'ai-literacy', name: 'AI Literacy Games', idea: 'How AI learns', text: 'Two drawing games show how a bad example can mislead AI, and why a detailed prompt works better than a vague one.' },
+  ] },
+];
+const TOTAL = EXPERIMENTS.length + MORE.reduce((n, g) => n + g.items.length, 0);
 /* ------------------------------------------ */
 
 const MENU = [
   { label: 'About', items: [['about', 'Our Story', 'How it began and what we value'], ['team', 'Our Team', 'The students who run it']] },
-  { label: 'Programs', items: [['sessions', 'How Sessions Work', 'What happens in the classroom'], ['experiments', 'Experiments', 'Four examples, on video'], ['impact', 'Our Impact', 'Where we’ve been so far']] },
+  { label: 'Programs', items: [['sessions', 'How Sessions Work', 'What happens in the classroom'], ['experiments', 'Experiments', 'Everything we bring to class'], ['impact', 'Our Impact', 'Where we’ve been so far']] },
   { label: 'Get Involved', items: [['volunteer', 'Volunteer', 'Teach, design or organize'], ['schools', 'For Schools', 'Bring us to your students'], ['contact', 'Contact', 'Email, phone and location']] },
 ];
 
@@ -152,10 +189,12 @@ ${next(L('volunteer'), 'Join the team', 'Want to be on this page?')}` },
   <div><dt>Why include AI?</dt><dd>Simple AI concepts woven into the experiments help students build digital literacy early.</dd></div></dl></section>
 ${next(L('experiments'), 'See the experiments', 'Next')}` },
 
-{ slug: 'experiments', color: 'yellow', title: 'Experiments | CuriousChemists', desc: 'Elephant toothpaste, lava lamps, volcanoes and catapults: watch example experiments from CuriousChemists sessions.',
-  h1: 'Experiments', lede: 'Four examples from our curriculum of more than 30, filmed at real sessions.',
-  body: (r, L) => `<section class="wrap exps">${EXPERIMENTS.map(e => `<article id="${e.id}"><div class="clip"><video src="${r}assets/video/${e.id}.mp4" poster="${r}assets/video/${e.id}.webp" preload="none" muted loop playsinline aria-label="${e.name} at a session"></video><button type="button" aria-label="Play ${e.name} video">Play</button></div>
+{ slug: 'experiments', color: 'yellow', title: 'Experiments | CuriousChemists', desc: 'Browse hands-on science activities from CuriousChemists, from elephant toothpaste and slime to stomp rockets and strawberry DNA.',
+  h1: 'Experiments', lede: `Browse ${TOTAL} activities from our curriculum, starting with four filmed at real sessions.`,
+  body: (r, L) => `<nav class="wrap jump" aria-label="Experiment groups"><ul>${MORE.map(g => `<li><a href="#${g.id}">${g.name}</a></li>`).join('')}</ul></nav>
+<section class="wrap exps">${EXPERIMENTS.map(e => `<article id="${e.id}"><div class="clip"><video src="${r}assets/video/${e.id}.mp4" poster="${r}assets/video/${e.id}.webp" preload="none" muted loop playsinline aria-label="${e.name} at a session"></video><button type="button" aria-label="Play ${e.name} video">Play</button></div>
   <div><h2>${e.name}</h2><p class="idea">${e.idea}</p><p>${e.text}</p></div></article>`).join('')}</section>
+${MORE.map(g => `<section class="wrap more" id="${g.id}"><h2>${g.name}</h2><ul>${g.items.map(e => `<li id="${e.id}"><div class="shot">${e.photo ? `<img src="${r}assets/experiments/${e.photo}" alt="${e.name}" loading="lazy">` : ''}</div><h3>${e.name}</h3><p class="idea">${e.idea}</p><p>${e.text}</p></li>`).join('')}</ul></section>`).join('\n')}
 ${next(L('schools'), 'Bring these to your school', 'For teachers and parents')}` },
 
 { slug: 'impact', color: 'yellow', title: 'Our Impact | CuriousChemists', desc: 'CuriousChemists has run 150+ free science sessions at 9 sites, with 3,000+ student attendances.',

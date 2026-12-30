@@ -146,3 +146,16 @@ footer h2{font-size:1.2rem;margin-bottom:.7rem}footer li{margin-bottom:.45rem}fo
 footer p{max-width:32ch}
 @media(max-width:800px){.foot{grid-template-columns:1fr 1fr}.foot>div{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.jump ul{display:flex;flex-wrap:wrap;gap:.6rem}
+.jump{margin-top:clamp(2rem,4vw,3rem)}
+.jump a{display:block;font-weight:600;text-decoration:none;background:var(--pale);border-radius:99px;padding:.6rem 1.15rem}
+.jump a:hover{background:var(--sky)}
+.more{scroll-margin-top:100px}
+.more ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:2.5rem 1.75rem;margin-top:1.75rem}
+.more li{scroll-margin-top:100px}
+.more h3{font-size:1.4rem}
+.more li p:last-child{margin:0}
+.shot{aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:var(--sky);margin-bottom:1rem}
+.shot img{width:100%;height:100%;object-fit:cover}
+#materials .shot{background:var(--green)}#forces .shot{background:var(--yellow)}
