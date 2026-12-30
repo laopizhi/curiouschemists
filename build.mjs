@@ -23,6 +23,7 @@ const ACTIVITY = [
   { name: 'Eric H', photo: 'eric' }, { name: 'Oscar L', photo: 'oscar' }, { name: 'Joline T', photo: 'joline' },
   { name: 'Ashley M', photo: 'ashley' }, { name: 'Elizabeth L', photo: 'elizabeth' }, { name: 'Zoe L', photo: 'zoe' },
   { name: 'Charlotte Y' },
+  { name: 'George A' }, { name: 'Blake M' }, { name: 'Cherry B' }, { name: 'Sissi W' }, { name: 'Dora Z' }, { name: 'Soren F' },
 ];
 const EXPERIMENTS = [
   { id: 'elephant-toothpaste', name: 'Elephant Toothpaste', idea: 'Exothermic reactions', text: 'Hydrogen peroxide (H<sub>2</sub>O<sub>2</sub>) rapidly decomposes and gives off heat, creating a massive foam eruption that looks like toothpaste for an elephant.' },
