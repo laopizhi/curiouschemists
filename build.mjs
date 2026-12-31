@@ -14,7 +14,7 @@ const STATS = [['3,000+', 'student attendances'], ['150+', 'sessions'], ['9', 's
 const LEADS = [
   { name: 'Amy Yao', role: 'Founder', photo: 'amy' },
   { name: 'Chris Tang', role: 'Co-Founder', photo: 'chris' },
-  { name: 'Owen G', role: 'Vice President', photo: 'owen-wide' },
+  { name: 'Owen G', role: 'Vice President', photo: 'owen-mid' },
   { name: 'Ivy L', role: 'Vice President', photo: 'ivy' },
 ];
 const MEDIA = [{ name: 'Ann Gong', photo: 'ann' }];
