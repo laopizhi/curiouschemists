@@ -18,6 +18,7 @@ const LEADS = [
   { name: 'Ivy L', role: 'Vice President', photo: 'ivy' },
 ];
 const MEDIA = [{ name: 'Ann Gong', photo: 'ann' }];
+const LOGISTICS = [{ name: 'Alice Guo', photo: 'alice' }];
 const CURRICULUM = [{ name: 'Amy G' }, { name: 'Celia X', photo: 'celia' }, { name: 'Dorothy C', photo: 'dorothy' }];
 const ACTIVITY = [
   { name: 'Eric H', photo: 'eric' }, { name: 'Oscar L', photo: 'oscar' }, { name: 'Joline T', photo: 'joline' },
@@ -174,6 +175,7 @@ ${next(L('team'), 'Meet our team', 'Next')}` },
   h1: 'Our team', lede: 'CuriousChemists is planned, taught and run by students.',
   body: (r, L) => `<section class="wrap"><h2>Leadership</h2><ul class="people big">${LEADS.map(person(r)).join('')}</ul></section>
 <section class="wrap"><h2>Media Director</h2><ul class="people">${MEDIA.map(person(r)).join('')}</ul></section>
+<section class="wrap"><h2>Data &amp; Logistics Director</h2><ul class="people">${LOGISTICS.map(person(r)).join('')}</ul></section>
 <section class="wrap"><h2>Curriculum Directors</h2><ul class="people">${CURRICULUM.map(person(r)).join('')}</ul></section>
 <section class="wrap"><h2>Activity Leaders</h2><ul class="people">${ACTIVITY.map(person(r)).join('')}</ul></section>
 ${next(L('volunteer'), 'Join the team', 'Want to be on this page?')}` },
